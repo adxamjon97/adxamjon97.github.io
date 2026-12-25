@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { homeUrl, langs, pick, ui } from "../i18n";
+import { defaultLang, homeUrl, langs, pick, ui } from "../i18n";
+const t = pick(defaultLang);
 ---
-<Base lang="uz" title={ui.missing[0]} description={ui.missing[0]} page="missing">
-  <div class="w"><header class="top"><h1>{ui.missing[0]}</h1>
+<Base lang={defaultLang} title={t(ui.missing)} description={t(ui.missing)} page="missing">
+  <div class="w"><header class="top"><h1>{t(ui.missing)}</h1>
     <ul class="lead" style="list-style:none;padding:0">{langs.map((l) => <li lang={l.code}>{pick(l.code)(ui.missing)}: <a href={homeUrl(l.code)}>{pick(l.code)(ui.back)}</a></li>)}</ul>
   </header></div>
 </Base>

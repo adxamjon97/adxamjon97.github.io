@@ -1,6 +1,6 @@
 # adxamjon97.github.io
 
-My site: projects, principles, the tools I use and a few articles. In Uzbek, Russian and English.
+My site: projects, principles, the tools I use and a few articles. In Russian, English and Uzbek.
 
 Built with [Astro](https://astro.build) and [Bun](https://bun.sh). Every push to `master` is built, tested and published by GitHub Actions.
 

@@ -35,10 +35,16 @@ test("each page has a language, a title, a description and one h1", () => {
 });
 
 test("Uzbek pages use the new alphabet", () => {
-  for (const page of ["index.html", "nimada-ishlayman/index.html"]) {
+  for (const page of ["uz/index.html", "uz/nimada-ishlayman/index.html"]) {
     const text = read(page).replace(/<(style|script|head)[\s\S]*?<\/\1>|<[^>]*>/g, " ").replace(/English|Text search|CheatSheet|Arch Linux|fish/g, "");
     expect(text.match(/\S*(?:sh|ch|[og][ʻ‘'’])\S*/gi) ?? []).toEqual([]);
   }
+});
+
+test("Russian opens first, then English, then Uzbek", () => {
+  expect(read("index.html")).toContain('<html lang="ru"');
+  const order = [...read("index.html").matchAll(/<a href="[^"]*" lang="(\w\w)"/g)].map((m) => m[1]);
+  expect(order).toEqual(["ru", "en", "uz"]);
 });
 
 test("nothing private is published", () => {

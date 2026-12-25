@@ -2,14 +2,16 @@ export type Lang = "uz" | "ru" | "en";
 type Triple = [uz: string, ru: string, en: string];
 
 export const langs: { code: Lang; short: string; name: string }[] = [
-  { code: "uz", short: "Öz", name: "Özbekça" },
   { code: "ru", short: "Ру", name: "Русский" },
   { code: "en", short: "En", name: "English" },
+  { code: "uz", short: "Öz", name: "Özbekça" },
 ];
-export const pick = (lang: Lang) => (t: Triple) => t[langs.findIndex((l) => l.code === lang)];
+export const defaultLang: Lang = "ru";
+const column: Record<Lang, number> = { uz: 0, ru: 1, en: 2 };
+export const pick = (lang: Lang) => (t: Triple) => t[column[lang]];
 
 const toolsSlug: Record<Lang, string> = { uz: "nimada-ishlayman", ru: "instrumenty", en: "tools" };
-export const homeUrl = (lang: Lang) => (lang === "uz" ? "/" : `/${lang}/`);
+export const homeUrl = (lang: Lang) => (lang === defaultLang ? "/" : `/${lang}/`);
 export const toolsUrl = (lang: Lang) => `${homeUrl(lang)}${toolsSlug[lang]}/`;
 
 export const ui = {
