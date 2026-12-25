@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Adras from "./Adras.astro";
+import me from "../assets/me.jpg";
+import studio from "../assets/studio.png";
+import registr from "../assets/registr.png";
+import { earlier, pick, projects, ui, views, type Lang } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = pick(lang);
+const shots = { studio, registr };
+const github = "https://github.com/adxamjon97";
+const articles = (await getCollection("articles")).sort((a, b) => +b.data.date - +a.data.date || a.data.title.localeCompare(b.data.title));
+const month = new Intl.DateTimeFormat(lang === "ru" ? "ru" : "en", { month: "long", year: "numeric" });
+const uzMonths = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const when = (d: Date) => (lang === "uz" ? `${d.getUTCFullYear()}-yil ${uzMonths[d.getUTCMonth()]}` : month.format(d).replace(" г.", " года"));
+---
+<Base lang={lang} title={`Adxamjon. ${t(ui.title)}`} description={t(ui.intro)} page="home">
+  <div class="w">
+    <header class="hero">
+      <div>
+        <h1>{t(ui.title)}</h1>
+        <p>{t(ui.intro)}</p>
+        <a class="btn p" href={github}>GitHub</a><a class="btn" href="https://t.me/Great_Master0">Telegram</a>
+      </div>
+      <Image src={me} alt={t(ui.photo)} width={240} height={240} densities={[1, 1.9]} loading="eager" />
+    </header>
+  </div>
+  <Adras />
+  <div class="w">
+    <section id="projects">
+      <h2>{t(ui.projects)}</h2>
+      {projects.filter((p) => p.shot).map((p) => (
+        <article class="big">
+          <div>
+            <img class="i" src={`/img/${p.repo}.svg`} alt="" width="52" height="52" />
+            <h3><a href={`${github}/${p.repo}`}>{p.name}</a></h3>
+            <p>{t(p.text)}</p>
+            <span class="st">{t(p.stack)}</span>
+          </div>
+          <div class="shot"><Image src={shots[p.shot!]} alt={`${p.name}: ${t(ui.window)}`} widths={[720, 1080, 1280]} sizes="(max-width: 760px) 170vw, 1050px" /></div>
+        </article>
+      ))}
+      <div class="row">
+        {projects.filter((p) => !p.shot).map((p) => (
+          <article>
+            <img class="i" src={`/img/${p.repo}.svg`} alt="" width="52" height="52" />
+            <h3><a href={`${github}/${p.repo}`}>{p.name}</a></h3>
+            <p>{t(p.text)}</p>
+            <span class="st">{t(p.stack)}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="views">
+      <h2>{t(ui.views)}</h2>
+      <div class="v">{views.map((v) => <div style={`--c:var(--${v.color})`}><h3>{t(v.title)}</h3><p>{t(v.text)}</p></div>)}</div>
+    </section>
+    <section>
+      <div class="two">
+        <div>
+          <h2>{t(ui.articles)}</h2>
+          {t(ui.articlesNote) && <p class="note">{t(ui.articlesNote)}</p>}
+          <ul>{articles.map((a) => <li><a href={`/${a.data.path}/`} hreflang="uz">{a.data.title}</a><span>{when(a.data.date)}</span></li>)}</ul>
+        </div>
+        <div>
+          <h2>{t(ui.earlier)}</h2>
+          <ul>{earlier.map((e) => <li><a href={`${github}/${e.repo}`}>{e.name}</a><span>{t(e.text)}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

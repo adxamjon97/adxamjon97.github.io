@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import { homeUrl, langs, pick, ui } from "../i18n";
+---
+<Base lang="uz" title={ui.missing[0]} description={ui.missing[0]} page="missing">
+  <div class="w"><header class="top"><h1>{ui.missing[0]}</h1>
+    <ul class="lead" style="list-style:none;padding:0">{langs.map((l) => <li lang={l.code}>{pick(l.code)(ui.missing)}: <a href={homeUrl(l.code)}>{pick(l.code)(ui.back)}</a></li>)}</ul>
+  </header></div>
+</Base>

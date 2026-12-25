@@ -1,0 +1,48 @@
+@import "@fontsource-variable/red-hat-display";
+@import "@fontsource-variable/red-hat-text";
+@import "@fontsource-variable/onest";
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#10161f);--panel:light-dark(#ffffff,#161e29);--line:light-dark(#d9dfe5,#273241);--ink:light-dark(#14202b,#eef2f5);--soft:light-dark(#51606f,#a6b2bf);--cell:light-dark(#e8ecf0,#1a2330);--link:light-dark(#1f5fd0,#8fb1ff);
+--amber:#e39a1f;--teal:#1fb8a6;--violet:#8b5cf6;--blue:#4f7cff;--pink:#ec4899}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text)}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+nav{display:flex;align-items:center;gap:28px;padding:24px 0;font-weight:500;font-size:16px}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0}nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+nav .me{font:800 20px var(--head);letter-spacing:-.4px;margin-right:auto}nav .lang{color:var(--soft)}nav .lang b{color:var(--ink)}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.06;font-weight:800;max-width:14ch}
+h2{font-size:34px;line-height:1.2;font-weight:800;margin-bottom:28px}h3{font-size:24px;line-height:1.25;font-weight:700}
+.hero{padding:56px 0 48px;display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:end}
+.hero p{font-size:20px;line-height:1.55;color:var(--soft);max-width:54ch;margin:24px 0 28px}
+.hero img{width:240px;height:240px;border-radius:18px;object-fit:cover}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;margin-right:12px;border:1.5px solid var(--ink);color:var(--ink)}.btn.p{background:var(--ink);color:var(--bg)}
+.adras{display:block;width:100%;height:112px;overflow:hidden}
+section{padding:72px 0 0}
+.big{display:grid;grid-template-columns:5fr 7fr;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px;min-height:340px}
+.big>div{padding:32px;display:flex;flex-direction:column}.big .shot{padding:0;border-left:1px solid var(--line);background:no-repeat 0 0/170% auto}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.row article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
+article img.i{width:52px;height:52px;margin-bottom:18px}article p{margin:10px 0 16px;color:var(--soft)}article .st{margin-top:auto;font-size:15px;color:var(--soft)}article h3 a{color:var(--ink);text-decoration:none}article h3 a:hover{text-decoration:underline}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}.v div{border-top:3px solid var(--c);padding-top:16px}.v p{color:var(--soft);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.two ul{list-style:none;padding:0}.two li{padding:12px 0;border-top:1px solid var(--line)}.two li span{color:var(--soft);display:block;font-size:15px}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 56px;color:var(--soft)}
+.uses{display:grid;grid-template-columns:260px 1fr;gap:12px 56px;padding:36px 0;border-top:1px solid var(--line)}.uses dl{display:grid;grid-template-columns:200px 1fr;gap:14px 24px}.uses dt{font-weight:600}.uses dd{margin:0;color:var(--soft)}
+.lead{font-size:20px;color:var(--soft);max-width:60ch;margin-top:20px}
+@media(max-width:760px){.w{padding:0 20px}nav{flex-wrap:wrap;gap:8px 20px}nav .me{width:100%}.hero{grid-template-columns:1fr;padding-top:28px;gap:28px}.hero img{width:112px;height:112px;order:-1}.big,.row,.v,.two,.uses{grid-template-columns:1fr}.big .shot{min-height:220px;border-left:0;border-top:1px solid var(--line)}.uses dl{grid-template-columns:1fr;gap:2px}.uses dd{margin-bottom:12px}section{padding-top:52px}.two{gap:32px}}
+:root{--head:'Red Hat Display Variable',sans-serif;--text:'Red Hat Text Variable',sans-serif}
+/* Red Hat has no Cyrillic, so the Russian pages use Onest throughout. */
+:root[lang=ru]{--head:'Onest Variable',sans-serif;--text:'Onest Variable',sans-serif}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--bg);padding:8px 12px;z-index:1}
+nav .lang{display:flex;gap:10px}nav .lang a{color:var(--soft)}nav .lang a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none}
+.big .shot{overflow:hidden;position:relative}.big .shot img{position:absolute;left:0;top:0;width:170%;max-width:none;height:auto}
+.top{padding:56px 0 48px}.list{padding-top:40px}.uses{padding:36px 0}.uses h2{font-size:24px;line-height:1.25;font-weight:700;margin:0}
+.note{color:var(--soft);margin:-16px 0 20px}
+.post{max-width:760px;padding:40px 0 0}.post h1{font-size:clamp(30px,5vw,44px);line-height:1.15;max-width:none}.post .date{color:var(--soft);margin:14px 0 36px}
+.post p{color:inherit}.post .date{color:var(--soft)}
+.post h2{font-size:28px;margin:44px 0 14px}.post h3{margin:32px 0 10px}.post p,.post ul,.post ol,.post table,.post pre,.math{margin:0 0 18px}
+.post pre{padding:18px 20px;border-radius:10px;border:1px solid var(--line);overflow-x:auto;font-size:15px;line-height:1.55}.post :not(pre)>code{background:var(--cell);border-radius:4px;padding:1px 5px;font-size:.92em}
+.post table{display:block;overflow-x:auto;border-collapse:collapse;font-size:16px}.post th,.post td{text-align:left;padding:8px 16px 8px 0;border-top:1px solid var(--line);vertical-align:top}.math{overflow-x:auto;padding:4px 0}
+@media(max-width:760px){.big .shot{min-height:230px}.top{padding:28px 0 36px}}
+@media print{nav,.adras,.btn{display:none}body{background:#fff;color:#000}}

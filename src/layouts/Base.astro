@@ -1,0 +1,45 @@
+---
+import "../site.css";
+import { footer, homeUrl, langs, pick, toolsUrl, ui, type Lang } from "../i18n";
+interface Props { lang: Lang; title: string; description: string; page: "home" | "tools" | "article" | "missing" }
+const { lang, title, description, page } = Astro.props;
+const t = pick(lang);
+const home = homeUrl(lang);
+const same = (l: Lang) => (page === "tools" ? toolsUrl(l) : homeUrl(l));
+const translated = page === "home" || page === "tools";
+const abs = (p: string) => new URL(p, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    {page !== "missing" && <link rel="canonical" href={abs(Astro.url.pathname)} />}
+    {translated && langs.map((l) => <link rel="alternate" hreflang={l.code} href={abs(same(l.code))} />)}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={abs(Astro.url.pathname)} />
+    <meta property="og:image" content={abs("/preview.png")} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(ui.skip)}</a>
+    <div class="w">
+      <nav aria-label={t(ui.menu)}>
+        <a class="me" href={home}>Adxamjon</a>
+        <a href={`${home}#projects`}>{t(ui.projects)}</a>
+        <a href={`${home}#views`}>{t(ui.views)}</a>
+        <a href={toolsUrl(lang)} aria-current={page === "tools" ? "page" : undefined}>{t(ui.tools)}</a>
+        <span class="lang" role="group" aria-label={t(ui.langs)}>
+          {langs.map((l) => <a href={same(l.code)} lang={l.code} hreflang={l.code} title={l.name} aria-current={l.code === lang ? "true" : undefined}>{l.short}</a>)}
+        </span>
+      </nav>
+    </div>
+    <main id="main"><slot /></main>
+    <div class="w"><footer set:html={t(footer)} /></div>
+  </body>
+</html>

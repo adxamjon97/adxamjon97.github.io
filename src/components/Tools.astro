@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import Adras from "./Adras.astro";
+import { pick, tools, ui, type Lang } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const t = pick(lang);
+---
+<Base lang={lang} title={`${t(ui.tools)}. Adxamjon`} description={t(ui.toolsLead)} page="tools">
+  <div class="w"><header class="top"><h1>{t(ui.tools)}</h1><p class="lead">{t(ui.toolsLead)}</p></header></div>
+  <Adras />
+  <div class="w list">
+    {tools.map((g) => (
+      <section class="uses">
+        <h2>{t(g.title)}</h2>
+        <dl>{g.items.map(([name, note]) => <><dt>{name}</dt><dd>{t(note)}</dd></>)}</dl>
+      </section>
+    ))}
+  </div>
+</Base>

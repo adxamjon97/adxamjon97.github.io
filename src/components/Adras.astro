@@ -1,0 +1,27 @@
+<svg class="adras" aria-hidden="true"></svg>
+<script>
+  // Adras cloth: one thread colour per project. Shown at once when the visitor asks for less motion.
+  const colors = ["amber", "teal", "violet", "blue", "pink"];
+  const svg = document.querySelector<SVGElement>(".adras")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let drawn = 0;
+  function weave() {
+    const cols = Math.ceil(innerWidth / 16);
+    if (cols === drawn) return;
+    let out = "";
+    for (let x = 0; x < cols; x++) {
+      const near = Math.min(1, 0.12 + x / (cols * 0.6));
+      for (let y = 0; y < 7; y++) {
+        const step = y + Math.abs((x % 12) - 6);
+        const woven = step % 4 !== 3 && (x * 7 + y * 13) % 17 < near * 17;
+        out += `<rect x="${x * 16}" y="${y * 16}" width="14" height="14" rx="2" style="fill:var(--${woven ? colors[(step >> 2) % 5] : "cell"})"/>`;
+      }
+    }
+    svg.innerHTML = out;
+    if (!drawn && !still)
+      svg.querySelectorAll("rect").forEach((r, i) => r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: Math.floor(i / 7) * 6, fill: "backwards" }));
+    drawn = cols;
+  }
+  weave();
+  addEventListener("resize", weave);
+</script>
