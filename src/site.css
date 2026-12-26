@@ -27,9 +27,8 @@ article img.i{width:52px;height:52px;margin-bottom:18px}article p{margin:10px 0 
 .v{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}.v div{border-top:3px solid var(--c);padding-top:16px}.v p{color:var(--soft);margin-top:6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.two ul{list-style:none;padding:0}.two li{padding:12px 0;border-top:1px solid var(--line)}.two li span{color:var(--soft);display:block;font-size:15px}
 footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 56px;color:var(--soft)}
-.uses{display:grid;grid-template-columns:260px 1fr;gap:12px 56px;padding:36px 0;border-top:1px solid var(--line)}.uses dl{display:grid;grid-template-columns:200px 1fr;gap:14px 24px}.uses dt{font-weight:600}.uses dd{margin:0;color:var(--soft)}
 .lead{font-size:20px;color:var(--soft);max-width:60ch;margin-top:20px}
-@media(max-width:760px){.w{padding:0 20px}nav{flex-wrap:wrap;gap:8px 20px}nav .me{width:100%}.hero{grid-template-columns:1fr;padding-top:28px;gap:28px}.hero img{width:112px;height:112px;order:-1}.big,.row,.v,.two,.uses{grid-template-columns:1fr}.big .shot{min-height:220px;border-left:0;border-top:1px solid var(--line)}.uses dl{grid-template-columns:1fr;gap:2px}.uses dd{margin-bottom:12px}section{padding-top:52px}.two{gap:32px}}
+@media(max-width:760px){.w{padding:0 20px}nav{flex-wrap:wrap;gap:8px 20px}nav .me{width:100%}.hero{grid-template-columns:1fr;padding-top:28px;gap:28px}.hero img{width:112px;height:112px;order:-1}.big,.row,.v,.two{grid-template-columns:1fr}.big .shot{min-height:220px;border-left:0;border-top:1px solid var(--line)}section{padding-top:52px}.two{gap:32px}}
 :root{--head:'Red Hat Display Variable',sans-serif;--text:'Red Hat Text Variable',sans-serif}
 /* Red Hat has no Cyrillic, so the Russian pages use Onest throughout. */
 :root[lang=ru]{--head:'Onest Variable',sans-serif;--text:'Onest Variable',sans-serif}
@@ -37,7 +36,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--bg);padding:8px 12px;z-index:1}
 nav .lang{display:flex;gap:10px}nav .lang a{color:var(--soft)}nav .lang a[aria-current]{color:var(--ink);font-weight:700;text-decoration:none}
 .big .shot{overflow:hidden;position:relative}.big .shot img{position:absolute;left:0;top:0;width:170%;max-width:none;height:auto}
-.top{padding:56px 0 48px}.list{padding-top:40px}.uses{padding:36px 0}.uses h2{font-size:24px;line-height:1.25;font-weight:700;margin:0}
+.top{padding:56px 0 48px}
 .note{color:var(--soft);margin:-16px 0 20px}
 .post{max-width:760px;padding:40px 0 0}.post h1{font-size:clamp(30px,5vw,44px);line-height:1.15;max-width:none}.post .date{color:var(--soft);margin:14px 0 36px}
 .post p{color:inherit}.post .date{color:var(--soft)}
@@ -45,4 +44,22 @@ nav .lang{display:flex;gap:10px}nav .lang a{color:var(--soft)}nav .lang a[aria-c
 .post pre{padding:18px 20px;border-radius:10px;border:1px solid var(--line);overflow-x:auto;font-size:15px;line-height:1.55}.post :not(pre)>code{background:var(--cell);border-radius:4px;padding:1px 5px;font-size:.92em}
 .post table{display:block;overflow-x:auto;border-collapse:collapse;font-size:16px}.post th,.post td{text-align:left;padding:8px 16px 8px 0;border-top:1px solid var(--line);vertical-align:top}.math{overflow-x:auto;padding:4px 0}
 @media(max-width:760px){.big .shot{min-height:230px}.top{padding:28px 0 36px}}
-@media print{nav,.adras,.btn{display:none}body{background:#fff;color:#000}}
+/* The catalog */
+.find{padding-top:32px}.find label{display:block;font-weight:600;margin-bottom:8px}
+.find input{width:100%;max-width:520px;height:48px;padding:0 16px;border:1.5px solid var(--soft);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.find input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.chips button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:500 16px var(--text);cursor:pointer}
+.chips button:hover{border-color:var(--soft)}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{color:var(--soft)}
+.g{padding-top:44px}.g h2{font-size:26px;margin-bottom:20px}.g ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.g li{display:grid;grid-template-columns:48px 1fr;gap:0 16px;align-items:start;border-top:1px solid var(--line);padding:16px 0 18px}
+.g h3{font-size:19px}.g h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:1px}.g h3 a:hover{text-decoration-thickness:2px}
+.g p{margin-top:2px}.g .m{font-size:15px;color:var(--soft);margin-top:4px}
+.logo{width:48px;height:48px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin-top:3px}.logo img{width:28px;height:28px;object-fit:contain}
+.logo.dark{background:#1b1b1b}.logo.txt{background:var(--cell);color:var(--soft);font-weight:700;font-size:16px}
+.none{padding:48px 0}.none button{margin-top:12px;font:inherit;color:var(--link);background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer}
+.credits{margin-top:64px;font-size:15px;color:var(--soft)}.credits p+p{margin-top:8px}.credits+*{margin-top:0}
+[hidden]{display:none!important}
+@media(max-width:760px){.g ul{grid-template-columns:1fr}}
+@media print{.find,nav,.adras,.btn{display:none}body{background:#fff;color:#000}}

@@ -1,5 +1,5 @@
 export type Lang = "uz" | "ru" | "en";
-type Triple = [uz: string, ru: string, en: string];
+export type Triple = [uz: string, ru: string, en: string];
 
 export const langs: { code: Lang; short: string; name: string }[] = [
   { code: "ru", short: "Ру", name: "Русский" },
@@ -18,7 +18,31 @@ export const ui = {
   projects: ["Loyihalar", "Проекты", "Projects"],
   views: ["Qaraşlarim", "Принципы", "Principles"],
   tools: ["Nimada işlayman", "Чем я пользуюсь", "What I use"],
-  toolsLead: ["Har kuni işlatadigan tillar, dasturlar va tizimlar.", "Языки, программы и системы, с которыми я работаю каждый день.", "The languages, programs and systems I work with every day."],
+  toolsLead: [
+    "Işim tayanadigan, boşqalar yaratgan dastur va texnologiyalar: bu nima, nima uçun işlataman va litsenziyasi qanday. Özimning loyihalarim “Loyihalar” bölimida.",
+    "Чужие программы и технологии, на которых держится моя работа: что это, для чего беру и на какой лицензии. Мои собственные проекты лежат в разделе «Проекты».",
+    "Programs and technologies made by others that my work relies on: what each one is, what I use it for and its licence. My own projects are under “Projects”.",
+  ],
+  catalog: ["Katalog", "Каталог", "Catalog"],
+  search: ["Katalogdan qidiriş", "Поиск по каталогу", "Search the catalog"],
+  section: ["Bölim", "Раздел", "Section"],
+  all: ["Hammasi", "Все", "All"],
+  licence: ["Litsenziya", "Лицензия", "Licence"],
+  /** Plural forms as in Intl.PluralRules: one|few|many|other. */
+  entries: ["# ta yozuv|||# ta yozuv", "# запись|# записи|# записей|# записи", "# entry|||# entries"],
+  found: ["# / @", "# из @", "# of @"],
+  nothing: ["Bu sörov böyiça heç narsa topilmadi:", "Ничего не найдено по запросу:", "Nothing found for:"],
+  reset: ["Qidiruvni tozalaş", "Сбросить поиск", "Clear the search"],
+  logos: [
+    "Logotiplar öz egalariga tegişli va faqat dasturlarni bildiriş uçun körsatilgan.",
+    "Логотипы принадлежат их владельцам и показаны только для обозначения программ.",
+    "The logos belong to their owners and are shown only to identify the programs.",
+  ],
+  logoCredits: [
+    "Bir qism belgilar Simple Icons töplamidan, ranglari özgartirilgan. Alohida litsenziyali belgilar:",
+    "Часть значков взята из набора Simple Icons, цвета изменены. Значки со своей лицензией:",
+    "Some icons come from Simple Icons, with colours changed. Icons under their own licence:",
+  ],
   title: ["1C va Rust uçun oçiq dasturlar", "Открытые программы для 1С и Rust", "Open tools for 1C and Rust"],
   intro: [
     "Men Adxamjonman, dasturçiman. 1C bilan işlaydiganlar va Rust dasturçilari uçun vositalar yozaman va ularni GitHub’da oçiq rivojlantiraman.",
@@ -115,60 +139,4 @@ export const views: { color: string; title: Triple; text: Triple }[] = [
 export const earlier: { repo: string; name: string; text: Triple }[] = [
   { repo: "english-dictionary", name: "English dictionary", text: ["Ingliz tili luğati, PWA", "Словарь английского языка, PWA", "A dictionary of English, PWA"] },
   { repo: "text-search", name: "Text search", text: ["PDF fayllar içidan matn qidiriş", "Поиск текста в файлах PDF", "Text search in PDF files"] },
-];
-
-export const tools: { title: Triple; items: [name: string, note: Triple][] }[] = [
-  {
-    title: ["Tillar", "Языки", "Languages"],
-    items: [
-      ["Rust", ["asosiy til, hamma oçiq loyihalarim şunda", "основной язык, на нём все мои открытые проекты", "my main language, all my open projects use it"]],
-      ["1C (BSL)", ["1C konfiguratsiya va kengaytmalari", "конфигурации и расширения 1С", "1C configurations and extensions"]],
-      ["TypeScript, JavaScript", ["veb-sahifalar va içki vositalar", "веб-страницы и внутренние инструменты", "web pages and internal tools"]],
-      ["Python", ["skriptlar va avtomatlaştiriş", "скрипты и автоматизация", "scripts and automation"]],
-      ["C, C++, Go", ["algoritmlarni ölçaş laboratoriyasi", "лаборатория замеров алгоритмов", "the algorithm benchmark laboratory"]],
-    ],
-  },
-  {
-    title: ["Interfeys", "Интерфейс", "Interface"],
-    items: [
-      ["egui", ["1Studio va UI Catalog", "1Studio и UI Catalog", "1Studio and UI Catalog"]],
-      ["Weft", ["özim yozayotgan interfeys tili", "язык интерфейсов, который я пишу сам", "the UI language I am writing"]],
-    ],
-  },
-  {
-    title: ["Maʼlumotlar bazasi", "Базы данных", "Databases"],
-    items: [
-      ["SQLite, PostgreSQL", ["Registr şu ikkisida işlaydi", "на них работает Registr", "Registr runs on these two"]],
-      ["ClickHouse", ["katta jadvallarda sörov tezligini ölçaş", "замеры скорости запросов на больших таблицах", "query speed measurements on large tables"]],
-    ],
-  },
-  {
-    title: ["Kompyuter", "Компьютер", "Computer"],
-    items: [
-      ["Arch Linux", ["asosiy tizim, KDE Plasma bilan", "основная система, с KDE Plasma", "my main system, with KDE Plasma"]],
-      ["Alacritty, fish", ["terminal", "терминал", "terminal"]],
-      ["VS Code, Zed, Neovim", ["kod muharrirlari", "редакторы кода", "code editors"]],
-      ["Firefox", ["brauzer", "браузер", "browser"]],
-    ],
-  },
-  {
-    title: ["Yiğiş va çiqariş", "Сборка и выпуск", "Build and release"],
-    items: [
-      ["Git, GitHub Actions", ["tekşiruv va relizlar", "проверки и релизы", "checks and releases"]],
-      ["Docker, Podman", ["sinov muhitlari", "тестовые среды", "test environments"]],
-      ["Nix", ["bir xil yiğiş muhiti", "одинаковая среда сборки", "a reproducible build environment"]],
-    ],
-  },
-  {
-    title: ["Dizayn va eslatmalar", "Дизайн и заметки", "Design and notes"],
-    items: [
-      ["Inkscape", ["logotip va ikonkalar", "логотипы и иконки", "logos and icons"]],
-      ["Blender", ["3D sahnalar", "3D-сцены", "3D scenes"]],
-      ["Obsidian", ["eslatmalar", "заметки", "notes"]],
-    ],
-  },
-  {
-    title: ["Sunʼiy intellekt", "Искусственный интеллект", "Artificial intelligence"],
-    items: [["Claude Code", ["kod yoziş, tekşiriş va izlanişda yordamçi", "помощник в написании кода, проверке и исследованиях", "helps me write, check and research"]]],
-  },
 ];

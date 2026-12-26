@@ -34,7 +34,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
         <a class="me" href={home}>Adxamjon</a>
         <a href={`${home}#projects`}>{t(ui.projects)}</a>
         <a href={`${home}#views`}>{t(ui.views)}</a>
-        <a href={toolsUrl(lang)} aria-current={page === "tools" ? "page" : undefined}>{t(ui.tools)}</a>
+        <a href={toolsUrl(lang)} aria-current={page === "tools" ? "page" : undefined}>{t(ui.catalog)}</a>
         <span class="lang" role="group" aria-label={t(ui.langs)}>
           {langs.map((l) => <a href={same(l.code)} lang={l.code} hreflang={l.code} title={l.name} aria-current={l.code === lang ? "true" : undefined}>{l.short}</a>)}
         </span>

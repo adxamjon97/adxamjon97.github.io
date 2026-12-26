@@ -1,19 +1,99 @@
 ---
 import Base from "../layouts/Base.astro";
 import Adras from "./Adras.astro";
-import { pick, tools, ui, type Lang } from "../i18n";
+import { catalog } from "../catalog";
+import { pick, ui, type Lang, type Triple } from "../i18n";
 const { lang } = Astro.props as { lang: Lang };
 const t = pick(lang);
+const s = (v: string | Triple) => (typeof v === "string" ? v : t(v));
+const chips = [...new Set(catalog.map((g) => t(g.group ?? g.title)))];
+const by = "https://creativecommons.org/licenses/";
+const credits = [
+  ["Git", "Jason Long, CC BY 3.0", `${by}by/3.0/`],
+  ["Jenkins", "CC BY-SA 3.0", `${by}by-sa/3.0/`],
+  ["Inkscape", "CC BY-SA 3.0", `${by}by-sa/3.0/`],
+  ["Rust", "CC BY-SA 4.0", `${by}by-sa/4.0/`],
+  ["NixOS", "CC BY 4.0", `${by}by/4.0/`],
+  ["Alacritty", "Apache 2.0", "https://www.apache.org/licenses/LICENSE-2.0"],
+];
 ---
 <Base lang={lang} title={`${t(ui.tools)}. Adxamjon`} description={t(ui.toolsLead)} page="tools">
   <div class="w"><header class="top"><h1>{t(ui.tools)}</h1><p class="lead">{t(ui.toolsLead)}</p></header></div>
   <Adras />
-  <div class="w list">
-    {tools.map((g) => (
-      <section class="uses">
+  <div class="w" id="catalog" data-entries={t(ui.entries)} data-found={t(ui.found)}>
+    <noscript><style is:inline>.find{display:none}</style></noscript>
+    <div class="find">
+      <label for="q">{t(ui.search)}</label>
+      <input id="q" type="search" autocomplete="off" />
+      <div class="chips" role="group" aria-label={t(ui.section)}>
+        <button type="button" data-c="" aria-pressed="true">{t(ui.all)}</button>
+        {chips.map((c) => <button type="button" data-c={c} aria-pressed="false">{c}</button>)}
+      </div>
+      <p class="count" role="status"></p>
+    </div>
+    {catalog.map((g) => (
+      <section class="g" data-c={t(g.group ?? g.title)}>
         <h2>{t(g.title)}</h2>
-        <dl>{g.items.map(([name, note]) => <><dt>{name}</dt><dd>{t(note)}</dd></>)}</dl>
+        <ul>
+          {g.items.map((i) => (
+            <li data-entry>
+              {i.logo.includes(".")
+                ? <span class:list={["logo", i.dark && "dark"]}><img src={`/logos/${i.logo}`} alt="" width="28" height="28" loading="lazy" /></span>
+                : <span class="logo txt" aria-hidden="true">{i.logo}</span>}
+              <div data-text>
+                <h3><a href={i.url}>{s(i.name)}</a></h3>
+                <p>{t(i.text)}</p>
+                <p class="m">{t(ui.licence)}: {s(i.licence)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
     ))}
+    <div class="none" hidden><p>{t(ui.nothing)} <b></b></p><button type="button">{t(ui.reset)}</button></div>
+    <div class="credits">
+      <p>{t(ui.logos)}</p>
+      <p>{t(ui.logoCredits)} {credits.map(([name, licence, url], n) => <>{n > 0 && ", "}{name} (<a href={url}>{licence}</a>)</>)}.</p>
+    </div>
   </div>
 </Base>
+<script>
+  const root = document.querySelector<HTMLElement>("#catalog")!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const q = $<HTMLInputElement>("#q");
+  const none = $(".none");
+  const chips = [...root.querySelectorAll<HTMLElement>(".chips button")];
+  // Old and new Uzbek spelling, and the Latin and Cyrillic "c" of 1C, find the same entries.
+  const fold = (s: string) =>
+    s.toLowerCase().replace(/[ʻʼ‘’`]/g, "'").replace(/o'/g, "ö").replace(/g'/g, "ğ").replace(/sh/g, "ş").replace(/ch/g, "ç").replace(/c/g, "с");
+  const groups = [...root.querySelectorAll<HTMLElement>(".g")].map((el) => ({
+    el,
+    items: [...el.querySelectorAll<HTMLElement>("[data-entry]")].map((li) => ({ li, text: fold(li.querySelector("[data-text]")!.textContent!) })),
+  }));
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const forms = root.dataset.entries!.split("|");
+  const form = new Intl.PluralRules(document.documentElement.lang).select(total);
+  const all = (forms[["one", "few", "many"].indexOf(form)] || forms[3]).replace("#", String(total));
+  let section = "";
+  function draw() {
+    const words = fold(q.value.trim());
+    let shown = 0;
+    for (const { el, items } of groups) {
+      let here = 0;
+      for (const { li, text } of items) {
+        li.hidden = !((!section || el.dataset.c === section) && text.includes(words));
+        if (!li.hidden) here++;
+      }
+      el.hidden = !here;
+      shown += here;
+    }
+    for (const b of chips) b.setAttribute("aria-pressed", String(b.dataset.c === section));
+    $(".count").textContent = shown === total ? all : root.dataset.found!.replace("#", String(shown)).replace("@", String(total));
+    none.hidden = shown > 0;
+    $(".none b").textContent = q.value;
+  }
+  q.addEventListener("input", draw);
+  for (const b of chips) b.addEventListener("click", () => { section = b.dataset.c!; draw(); });
+  $(".none button").addEventListener("click", () => { q.value = ""; section = ""; draw(); q.focus(); });
+  draw();
+</script>
