@@ -36,7 +36,7 @@ test("each page has a language, a title, a description and one h1", () => {
 
 test("Uzbek pages use the new alphabet", () => {
   for (const page of ["uz/index.html", "uz/nimada-ishlayman/index.html"]) {
-    const text = read(page).replace(/<(style|script|head)[\s\S]*?<\/\1>|<[^>]*>/g, " ").replace(/English|Text search|CheatSheet|Arch Linux|fish/g, "");
+    const text = read(page).replace(/<(style|script|head)[\s\S]*?<\/\1>|<[^>]*>/g, " ").replace(/English|Text search|CheatSheet|Arch Linux|PyTorch|watch-video|Apache/g, "");
     expect(text.match(/\S*(?:sh|ch|[og][ʻ‘'’])\S*/gi) ?? []).toEqual([]);
   }
 });
@@ -45,6 +45,21 @@ test("Russian opens first, then English, then Uzbek", () => {
   expect(read("index.html")).toContain('<html lang="ru"');
   const order = [...read("index.html").matchAll(/<a href="[^"]*" lang="(\w\w)"/g)].map((m) => m[1]);
   expect(order).toEqual(["ru", "en", "uz"]);
+});
+
+test("the catalog has the same entries in every language, each with a link and a logo", () => {
+  const names = ["instrumenty/index.html", "en/tools/index.html", "uz/nimada-ishlayman/index.html"].map((page) => {
+    const entries = read(page).match(/<li data-entry[\s\S]*?<\/li>/g) ?? [];
+    for (const e of entries) {
+      expect(e).toMatch(/<a href="https?:\/\/[^"]+"/);
+      expect(e).toMatch(/<img src="\/logos\/|class="logo txt"/);
+    }
+    return entries.map((e) => e.match(/<a href="([^"]+)"/)![1]);
+  });
+  expect(names[0].length).toBeGreaterThan(50);
+  expect(new Set(names[0]).size).toBe(names[0].length);
+  expect(names[1]).toEqual(names[0]);
+  expect(names[2]).toEqual(names[0]);
 });
 
 test("nothing private is published", () => {
